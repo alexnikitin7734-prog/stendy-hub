@@ -74,6 +74,7 @@
 
 .st-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:12px;scrollbar-width:none}
 .st-tabs::-webkit-scrollbar{display:none}
+@media (min-width:768px){.st-tabs{flex-wrap:wrap;overflow:visible}}
 .st-tab{flex:none;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
 .st-tab i{font-style:normal;color:var(--mut);margin-left:4px;font-size:12px}
 .st-tab.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
