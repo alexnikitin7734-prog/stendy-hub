@@ -60,7 +60,7 @@
 .st-step button{width:34px;height:34px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
 .st-step button .ic{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
 .st-step input{width:38px;height:34px;border:0;text-align:center;font:inherit;font-weight:600}
-.st-receipt{position:sticky;top:110px;background:#2b2725;color:#fff;border-radius:var(--r-lg);padding:26px}
+.st-receipt{position:sticky;top:110px;background:#263246;color:#fff;border-radius:var(--r-lg);padding:26px}
 .st-receipt__k{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .st-receipt__t{margin:6px 0 16px;font-family:var(--head);font-size:20px;font-weight:700}
 .st-receipt ul{list-style:none;margin:0;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.14)}
