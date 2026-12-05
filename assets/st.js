@@ -99,7 +99,7 @@
   $('[data-tabs]').addEventListener('click', function (e) {
     var b = e.target.closest('.st-tab'); if (!b) return; tab = +b.dataset.t; shown = 12;
     $$('.st-tab').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-    $$('[data-tabgo]').forEach(function (x) { x.classList.toggle('is-on', +x.dataset.tabgo === tab); }); drawGrid();
+    $$('[data-tabgo]').forEach(function (x) { if (+x.dataset.tabgo === tab) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); }); drawGrid();
   });
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-tabgo]'); if (!a) return; e.preventDefault();
@@ -164,7 +164,8 @@
   function setChosen(t) {
     ctx = t; var b = bag.map(function (x) { return x.n + ' (' + x.pt + ')'; }).join('; ');
     chosen = [t, b].filter(Boolean).join('; ');
-    var c = $('[data-chosen]', form); c.hidden = !chosen; c.textContent = chosen ? 'Выбрано: ' + chosen : '';
+    var c = $('[data-chosen]', form), L = [t].concat(bag.map(function (x) { return x.n + ' — ' + x.pt; })).filter(Boolean);
+    c.hidden = !L.length; c.innerHTML = '<b>В заявке</b><ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   }
   function lead(t, w) {
     setChosen(t); if (w != null) setWhat(w);
@@ -201,13 +202,4 @@
     $('.form__ok', form).hidden = false; $('.form__send', form).hidden = true;
   });
 
-  (function () {
-    var d = $('.hdr26-sect__d'), m = $('.hdr26-sect__more'); if (!d || !m) return;
-    var l = $('.hdr26-sect__links');
-    function fix() {
-      if (!(m.hidden && d.children.length)) return; m.hidden = false;
-      while (l.lastElementChild && l.scrollWidth > l.clientWidth + 1) d.insertBefore(l.lastElementChild, d.firstChild);
-    }
-    new MutationObserver(fix).observe(m, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true }); fix();
-  })();
 })();
