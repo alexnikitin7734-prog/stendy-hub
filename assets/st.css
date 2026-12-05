@@ -208,3 +208,10 @@
   .st-what .seg__b{flex:1 1 auto}
   .st-kit__t{padding:8px 10px 10px}
 }
+.hdr26-sect__links:has(.st-hl){gap:6px;padding:2px 0}
+.hdr26-sect__l.st-hl{min-height:34px;padding:6px 14px;border:1px solid var(--line,#e6e3e1);border-radius:99px;background:#fff;white-space:nowrap}
+.hdr26-sect__l.st-hl:hover{background:#fff;border-color:#cfcac7}
+.hdr26-sect__l.st-hl.is-on{background:var(--ink,#2b2725);border-color:var(--ink,#2b2725);color:#fff}
+.hdr26__n .hdr26-sect:has(.st-hl){flex:1 1 auto;min-width:0}.hdr26-sect__links:has(.st-hl){flex:0 1 auto}
+.form__head{--bg2:#3d5480;--bg1:#1c2536}
+.hdr26-sect:has(.st-hl) .hdr26-sect__mb{height:34px;padding:6px 14px;border:1px solid var(--line,#e6e3e1);border-radius:99px;background:#fff}

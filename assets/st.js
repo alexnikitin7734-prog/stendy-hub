@@ -98,7 +98,12 @@
   $('[data-tabs]').innerHTML = ST.tabs.map(function (t, i) { return '<button type="button" class="st-tab' + (i ? '' : ' is-on') + '" data-t="' + i + '">' + esc(t.n) + '<i>' + t.it.length + '</i></button>'; }).join('');
   $('[data-tabs]').addEventListener('click', function (e) {
     var b = e.target.closest('.st-tab'); if (!b) return; tab = +b.dataset.t; shown = 12;
-    $$('.st-tab').forEach(function (x) { x.classList.toggle('is-on', x === b); }); drawGrid();
+    $$('.st-tab').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    $$('[data-tabgo]').forEach(function (x) { x.classList.toggle('is-on', +x.dataset.tabgo === tab); }); drawGrid();
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-tabgo]'); if (!a) return; e.preventDefault();
+    $$('.st-tab')[+a.dataset.tabgo].click(); $('#katalog').scrollIntoView({ behavior: 'smooth' });
   });
   function inBag(u) { return bag.some(function (x) { return x.u === u; }); }
   function drawGrid() {
@@ -112,7 +117,7 @@
   bMore.addEventListener('click', function () { shown += 12; drawGrid(); });
   function toggleBag(it) {
     if (inBag(it.u)) bag = bag.filter(function (x) { return x.u !== it.u; }); else bag.push({ n: it.n, u: it.u, pt: it.pt });
-    $('[data-bag]').hidden = !bag.length; $('[data-bag-n]').textContent = bag.length; drawGrid();
+    $('[data-bag]').hidden = !bag.length; $('[data-bag-n]').textContent = bag.length; drawGrid(); setChosen(ctx);
   }
   var dQv = $('#qv'), qvIt;
   function showQv(it) {
@@ -155,7 +160,12 @@
   var form = $('[data-form]'), home = form.parentNode, dZf = $('#zf'), what = 0, chosen = '';
   $$('.st-what .seg__b', form).forEach(function (b, i) { b.addEventListener('click', function () { setWhat(i); }); });
   function setWhat(i) { what = i; $$('.st-what .seg__b', form).forEach(function (x, j) { x.classList.toggle('is-on', j === i); x.setAttribute('aria-selected', j === i); }); }
-  function setChosen(t) { chosen = t; var c = $('[data-chosen]', form); c.hidden = !t; c.textContent = t ? 'Выбрано: ' + t : ''; }
+  var ctx = '';
+  function setChosen(t) {
+    ctx = t; var b = bag.map(function (x) { return x.n + ' (' + x.pt + ')'; }).join('; ');
+    chosen = [t, b].filter(Boolean).join('; ');
+    var c = $('[data-chosen]', form); c.hidden = !chosen; c.textContent = chosen ? 'Выбрано: ' + chosen : '';
+  }
   function lead(t, w) {
     setChosen(t); if (w != null) setWhat(w);
     $('.form__ok', form).hidden = true; $('.form__send', form).hidden = false;
@@ -166,7 +176,7 @@
     b.addEventListener('click', function () {
       var k = b.dataset.want;
       if (k === 'calc') lead(calcText, 1);
-      else if (k === 'bag') lead(bag.map(function (x) { return x.n + ' (' + x.pt + ')'; }).join('; '), 2);
+      else if (k === 'bag') lead('', 2);
       else if (k === 'kp') lead('Запрос КП', null);
       else lead('', null);
     });
@@ -190,4 +200,14 @@
     if (LIVE && window.ym) ym(24366505, 'reachGoal', 'stn_lead', { form: dZf.open ? 'popup' : 'page' });
     $('.form__ok', form).hidden = false; $('.form__send', form).hidden = true;
   });
+
+  (function () {
+    var d = $('.hdr26-sect__d'), m = $('.hdr26-sect__more'); if (!d || !m) return;
+    var l = $('.hdr26-sect__links');
+    function fix() {
+      if (!(m.hidden && d.children.length)) return; m.hidden = false;
+      while (l.lastElementChild && l.scrollWidth > l.clientWidth + 1) d.insertBefore(l.lastElementChild, d.firstChild);
+    }
+    new MutationObserver(fix).observe(m, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true }); fix();
+  })();
 })();
