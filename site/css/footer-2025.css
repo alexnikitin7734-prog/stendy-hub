@@ -1,0 +1,362 @@
+/* footer-2025.css: footer — redesign 2025. Auto-split from style.css. */
+
+.footer {
+  padding: 48px 0;
+  background: #F6F6F6; /* фон страницы редизайна (body #F6F6F6); старый style.css .footer{background:#4F4F4F} перебиваем */
+}
+
+@media screen and (max-width: 768px) {
+  .footer {
+    padding: 24px 0 0;
+  }
+}
+
+.footer iframe {
+  border-radius: 8px;
+  border: 1px solid var(--Black-10, rgba(49, 45, 43, 0.1));
+}
+
+@media (max-width: 991px) {
+  .footer .container {
+    padding: 0;
+  }
+}
+
+.footer .inner {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 100px;
+}
+
+@media screen and (max-width: 991px) {
+  .footer .inner {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 38px;
+  }
+}
+
+.footer .contacts-col {
+  max-width: 204px;
+  width: 100%;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: 1;
+  flex-direction: 1;
+  margin-right: auto;
+}
+
+@media (max-width: 991px) {
+  .footer .contacts-col {
+    padding: 0 16px;
+  }
+}
+
+.footer .contacts-col .link1 {
+  display: inline-block;
+  margin-top: 32px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgba(49, 45, 43, 0.5);
+}
+
+.footer .contacts-col .link1:hover {
+  color: rgba(49, 45, 43, 0.8);
+}
+
+@media (max-width: 768px) {
+  .footer .contacts-col .link1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+}
+
+.footer .contacts-col .promo-box {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  background: #FFF;
+  -webkit-box-shadow: 0 1px 4px 0 rgba(49, 45, 43, 0.08);
+  box-shadow: 0 1px 4px 0 rgba(49, 45, 43, 0.08);
+}
+
+@media (max-width: 991px) {
+  .footer .contacts-col .promo-box {
+    display: none;
+  }
+}
+
+.footer .contacts-col .promo-box .title {
+  font-size: 16px;
+  line-height: 24px;
+  color: #312D2B;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.footer .contacts-col .promo-box .text {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.footer .f-logo {
+  display: inline-block;
+  margin-bottom: 32px;
+}
+
+.footer .social {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+  .footer .social {
+    margin-bottom: 20px;
+  }
+}
+
+.footer .social a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  border-radius: 50%;
+  max-width: 40px;
+  width: 100%;
+  height: 40px;
+  background-color: #fff;
+  -webkit-transition: 0.2s;
+  transition: 0.2s;
+}
+
+.footer .social a:hover {
+  border: 1px solid #FE5D26;
+  -webkit-box-shadow: 0 0 0 2px rgba(254, 93, 38, 0.16);
+  box-shadow: 0 0 0 2px rgba(254, 93, 38, 0.16);
+}
+
+.footer .column {
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+@media (max-width: 991px) {
+  .footer .column {
+    width: initial;
+    padding: 16px;
+    border-top: 1px solid var(--Black-5, rgba(49, 45, 43, 0.05));
+  }
+  .footer .column.show .title {
+    margin-bottom: 16px;
+  }
+  .footer .column.show .chevron {
+    -webkit-transform: rotate(0deg) !important;
+    -ms-transform: rotate(0deg) !important;
+    transform: rotate(0deg) !important;
+  }
+}
+
+.footer .column .title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  color: rgba(49, 45, 43, 0.5);
+}
+
+@media (max-width: 991px) {
+  .footer .column .title {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 0;
+    -webkit-transition: 0.2s;
+    transition: 0.2s;
+  }
+}
+
+.footer .column .title .chevron {
+  -webkit-transition: 0.2s;
+  transition: 0.2s;
+  display: none;
+  -webkit-transform: rotate(180deg);
+  -ms-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+
+@media (max-width: 991px) {
+  .footer .column .title .chevron {
+    display: block;
+  }
+}
+
+.footer .column .f-links {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer .column .f-links a {
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 20px;
+  color: #312D2B;
+}
+
+.footer .column .f-links a:hover {
+  color: var(--accent);
+}
+
+/* Категории (первая колонка после логотипа) — в 2 столбца: список длинный, слева пусто.
+   Только десктоп: на мобилке колонка превращается в аккордеон и места на 2 столбца нет. */
+@media (min-width: 992px) {
+  .footer .inner > .contacts-col + .column .f-links {
+    display: block;
+    -webkit-columns: 2;
+    -moz-columns: 2;
+    columns: 2;
+    -webkit-column-gap: 40px;
+    -moz-column-gap: 40px;
+    column-gap: 40px;
+  }
+  .footer .inner > .contacts-col + .column .f-links a {
+    display: block;
+    margin-bottom: 8px;
+  }
+  .footer .inner > .contacts-col + .column .f-links a:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.footer .column .f-drop-content {
+  -webkit-transition: 0.2s;
+  transition: 0.2s;
+}
+
+@media (max-width: 991px) {
+  .footer .column .f-drop-content {
+    height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 991px) {
+  .footer .column:last-child {
+    border-bottom: 1px solid var(--Black-5, rgba(49, 45, 43, 0.05));
+  }
+}
+
+.footer .connect-row {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+  color: #312D2B;
+}
+
+.footer .connect-row a {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: inherit;
+}
+
+.footer .connect-row .phone:hover {
+  color: var(--accent);
+}
+
+.footer .connect-row .mail {
+  color: var(--accent);
+}
+
+.footer .connect-row .mail:hover {
+  color: #D95427;
+}
+
+.footer .f-row {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+  -ms-flex-align: end;
+  align-items: end;
+  gap: 93px;
+}
+
+@media (max-width: 991px) {
+  .footer .f-row {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+    -ms-flex-direction: column-reverse;
+    flex-direction: column-reverse;
+    gap: 16px;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: start;
+    padding: 0 16px 132px;
+  }
+}
+
+.footer .f-row img {
+  margin-right: auto;
+}
+
+.footer .f-row a {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #312D2B;
+  opacity: 0.5;
+}
+
+.footer .f-row a:hover {
+  opacity: 1;
+}
+
+/* Копирайт — это <a> без href (не кликабелен): убираем ховер-подсветку и pointer. */
+.footer .f-row a:not([href]) {
+  cursor: default;
+}
+.footer .f-row a:not([href]):hover {
+  opacity: 0.5;
+}
+
+/* МОБИЛКА: старый style.css прячет .footer на @media(max-width:991px){display:none}
+   (у него отдельный .footer-mobile, которого в редизайне нет). Редизайн-футер сам адаптивный
+   (колонки-аккордеоны .f-drop-content) → возвращаем видимость. */
+@media (max-width: 991px) {
+  .footer {
+    display: block !important;
+  }
+}
