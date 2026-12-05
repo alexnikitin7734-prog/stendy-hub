@@ -171,7 +171,7 @@
     ctx = t; var b = bag.map(function (x) { return x.n + ' (' + x.pt + ')'; }).join('; ');
     chosen = [t, b].filter(Boolean).join('; ');
     var c = $('[data-chosen]', form), L = [t].concat(bag.map(function (x) { return x.n + ' — ' + x.pt; })).filter(Boolean);
-    c.hidden = !L.length; c.innerHTML = '<b>В заявке</b><ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    c.hidden = !L.length; c.innerHTML = '<b><svg class="ic"><use href="#i-bag"/></svg>В заявке · ' + L.length + '</b><ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   }
   function lead(t, w) {
     setChosen(t); if (w != null) setWhat(w);
