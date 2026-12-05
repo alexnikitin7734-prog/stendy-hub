@@ -143,10 +143,16 @@
 
   // ---- наши проекты
   var gProj = $('[data-proj]');
-  gProj.innerHTML = ST.proj.map(function (p, i) {
+  var pShown = 6, bProjMore = $('[data-proj-more]');
+  function drawProj() {
+  gProj.innerHTML = ST.proj.slice(0, pShown).map(function (p, i) {
     var th = p.ph.slice(1, 4).map(function (f, j) { return '<div><img src="img/proj/' + p.f + '/' + f + '" alt="" loading="lazy">' + (j === 2 && p.ph.length > 4 ? '<em>+' + (p.ph.length - 4) + '</em>' : '') + '</div>'; }).join('');
     return '<button type="button" class="st-pj" data-i="' + i + '"><span class="st-pj__m"><img src="img/proj/' + p.f + '/main.webp" alt="' + esc(p.n) + '" loading="lazy" width="900" height="600"><span>' + esc(p.t) + '</span></span><span class="st-pj__th">' + th + '</span><span class="st-pj__t"><b>' + esc(p.n) + '</b><p>' + esc(p.d) + '</p></span></button>';
   }).join('');
+  bProjMore.hidden = ST.proj.length <= pShown;
+  }
+  drawProj();
+  bProjMore.addEventListener('click', function () { pShown = ST.proj.length; drawProj(); });
   var dLb = $('#lb'), lbP, lbI;
   function showLb(i) { lbI = (i + lbP.ph.length) % lbP.ph.length; $('[data-lb-img]', dLb).src = 'img/proj/' + lbP.f + '/' + lbP.ph[lbI]; $('[data-lb-cap]', dLb).textContent = lbP.n + ' · ' + (lbI + 1) + ' из ' + lbP.ph.length; }
   gProj.addEventListener('click', function (e) { var b = e.target.closest('.st-pj'); if (!b) return; lbP = ST.proj[+b.dataset.i]; showLb(0); open(dLb); });
